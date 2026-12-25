@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<Base title="Just Func" description="Personal technical notes and thoughts">
+  <h1>Just Func</h1>
+  <p>Personal blog for technical notes, math, science, and casual thoughts.</p>
+
+  <h2>Latest</h2>
+  <ul>
+    {posts.map((post) => (
+      <li>
+        <a href={`/blog/${post.slug}`}>{post.data.title}</a>
+        <small> &middot; {post.data.date.toLocaleDateString()}</small>
+        {post.data.tags.length > 0 && (
+          <span> &middot; {post.data.tags.join(', ')}</span>
+        )}
+      </li>
+    ))}
+  </ul>
+</Base>
